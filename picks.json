@@ -3,21 +3,66 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If The Moon Disappeared?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Moon lamp",
+     "query": "3D moon lamp night light",
+     "why": "A Moon that can't disappear. Probably."
+    },
+    {
+     "name": "Kids' binoculars for stargazing",
+     "query": "binoculars for kids stargazing",
+     "why": "See the craters before it drifts another 3.8 cm."
+    },
+    {
+     "name": "Moon phases poster",
+     "query": "moon phases poster for kids",
+     "why": "Every shape of the Moon we'd miss."
+    }
+   ]
+  },
+  {
    "title": "What If The Sun Disappeared?",
    "youtube_id": "",
    "items": [
-    {"name": "Solar eclipse glasses (safe Sun viewing)", "query": "ISO 12312-2 solar eclipse glasses", "why": "The only safe way to look at the Sun we'd miss so much."},
-    {"name": "Beginner telescope", "query": "beginner refractor telescope for kids and adults", "why": "See the planets the Sun keeps lit."},
-    {"name": "Star projector night light", "query": "planetarium star projector", "why": "Your ceiling, 8 minutes after the Sun goes out."}
+    {
+     "name": "Solar eclipse glasses (safe Sun viewing)",
+     "query": "ISO 12312-2 solar eclipse glasses",
+     "why": "The only safe way to look at the Sun we'd miss so much."
+    },
+    {
+     "name": "Beginner telescope",
+     "query": "beginner refractor telescope for kids and adults",
+     "why": "See the planets the Sun keeps lit."
+    },
+    {
+     "name": "Star projector night light",
+     "query": "planetarium star projector",
+     "why": "Your ceiling, 8 minutes after the Sun goes out."
+    }
    ]
   },
   {
    "title": "What If Earth Stopped Spinning For 1 Second?",
    "youtube_id": "z0K_mPyz3Ew",
    "items": [
-    {"name": "Spinning desk globe", "query": "spinning desk globe", "why": "Give it a spin. Then imagine it stopping."},
-    {"name": "Gyroscope physics toy", "query": "gyroscope physics toy", "why": "Momentum you can hold in your hand."},
-    {"name": "Physics book for curious kids and adults", "query": "physics for curious minds book", "why": "Why everything keeps moving."}
+    {
+     "name": "Spinning desk globe",
+     "query": "spinning desk globe",
+     "why": "Give it a spin. Then imagine it stopping."
+    },
+    {
+     "name": "Gyroscope physics toy",
+     "query": "gyroscope physics toy",
+     "why": "Momentum you can hold in your hand."
+    },
+    {
+     "name": "Physics book for curious kids and adults",
+     "query": "physics for curious minds book",
+     "why": "Why everything keeps moving."
+    }
    ]
   }
  ]
