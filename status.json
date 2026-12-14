@@ -2,9 +2,10 @@
  "day": "2026-12-14",
  "steps": {
   "script": {
-   "state": "running",
-   "at": "2026-12-14T11:23:44+00:00",
-   "detail": "Picking today's idea"
+   "state": "done",
+   "at": "2026-12-14T11:25:10+00:00",
+   "detail": "Picking today's idea",
+   "title": "What If The Moon Disappeared?"
   },
   "video": {
    "state": "waiting"
@@ -24,5 +25,5 @@
    "badge": "WHAT IF? · SPACE #1"
   }
  ],
- "updated": "2026-12-14T11:23:44+00:00"
+ "updated": "2026-12-14T11:25:10+00:00"
 }
