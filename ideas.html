@@ -42,6 +42,15 @@ animation:sweep 4s linear infinite}
 .det{width:100%;border:1px solid var(--line);outline:0;background:rgba(0,0,0,.25);color:var(--txt);font-family:inherit;font-size:15px;line-height:1.4;
 border-radius:14px;padding:11px 12px;resize:vertical;min-height:70px;margin-top:6px}
 .det:focus{border-color:rgba(139,123,255,.6)}
+.voices{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:4px 0 0;scrollbar-width:none}
+.voices::-webkit-scrollbar{display:none}
+.vlab{font-size:12px;color:var(--mut);margin:12px 0 4px;display:flex;justify-content:space-between}
+.vc{all:unset;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 14px;background:rgba(255,255,255,.03);transition:all .25s;font-size:14px}
+.vc small{color:var(--mut);font-size:11px;margin-left:2px}
+.vc.on{border-color:transparent;background:linear-gradient(135deg,rgba(255,154,60,.35),rgba(255,95,109,.2));box-shadow:0 0 18px rgba(255,120,80,.3)}
+.vc .pv{all:unset;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:11px}
+.vc .pv.playing{background:#ff9a3c;color:#111}
+.vtag{font-size:11px;color:var(--mut);margin-left:6px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
 .seg button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:16px;padding:12px;background:rgba(255,255,255,.03);transition:all .25s}
 .seg b{display:block;font-size:15px}.seg span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
@@ -108,6 +117,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}footer 
   <h4>New idea <span id="next"></span></h4>
   <textarea class="big" id="idea" rows="2" placeholder="What if…"></textarea>
   <textarea class="det" id="details" rows="2" placeholder="Details (optional): who's in it, jokes to include, the twist…"></textarea>
+  <div class="vlab"><span>🎙️ Voice</span><span id="vnote"></span></div>
+  <div class="voices" id="voices"></div>
   <div class="seg">
     <button data-t="fun" class="on"><b>🎉 Just for fun</b><span>Private. Never posted.</span></button>
     <button data-t="channel"><b>📺 For the channel</b><span>Joins the posting queue.</span></button>
@@ -141,9 +152,31 @@ $("saveTok").onclick=async()=>{
   localStorage.setItem("whatif_idea_token",TOKEN); toast("Connected ✓"); show();
 };
 $("forget").onclick=e=>{e.preventDefault();if(confirm("Remove the key from this device?")){localStorage.removeItem("whatif_idea_token");TOKEN="";show();}};
-document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{type=b.dataset.t;document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));});
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{type=b.dataset.t;document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));if(VOICES.length)drawVoices();});
 
+
+let VOICES=[], voice=null, vAudio=null;
+async function loadVoices(){
+  const r=await fetch(`${API}/contents/voices.json?t=${Date.now()}`,{headers:hdr(true)}).catch(()=>null);
+  if(!r||!r.ok)return;
+  const d=await r.json(); VOICES=d.voices||[];
+  if(!voice)voice=VOICES.find(v=>v.id===d.default)||VOICES[0];
+  drawVoices();
+}
+function drawVoices(){
+  const box=$("voices");
+  box.innerHTML=VOICES.map(v=>`<button class="vc${voice&&v.id===voice.id?" on":""}" data-v="${esc(v.id)}">${esc(v.name)}${v.group==="default"?"<small>★ channel</small>":v.group==="mine"?"<small>yours</small>":""}${v.preview?`<span class="pv" data-p="${esc(v.preview)}">▶</span>`:""}</button>`).join("");
+  $("vnote").textContent=voice&&voice.group!=="default"?(type==="channel"?"⚠️ channel videos normally use Brian":voice.desc||""):"";
+  box.querySelectorAll(".vc").forEach(b=>b.onclick=e=>{
+    const pv=e.target.closest(".pv");
+    if(pv){e.stopPropagation();
+      if(vAudio){vAudio.pause();box.querySelectorAll(".pv").forEach(x=>{x.classList.remove("playing");x.textContent="▶";});if(vAudio._src===pv.dataset.p){vAudio=null;return;}}
+      vAudio=new Audio(pv.dataset.p);vAudio._src=pv.dataset.p;pv.classList.add("playing");pv.textContent="■";
+      vAudio.onended=()=>{pv.classList.remove("playing");pv.textContent="▶";vAudio=null;};vAudio.play().catch(()=>toast("Couldn't play the preview."));return;}
+    voice=VOICES.find(v=>v.id===b.dataset.v);drawVoices();});
+}
 async function load(){
+  if(!VOICES.length)loadVoices();
   lastLoad=Date.now();
   const r=await fetch(`${API}/contents/ideas/inbox?ref=main&t=${Date.now()}`,{headers:hdr(),cache:"no-store"}).catch(()=>null);
   if(!r)return; if(r.status===401){toast("Your GitHub key expired: connect again.");localStorage.removeItem("whatif_idea_token");TOKEN="";return show();}
@@ -175,7 +208,7 @@ function card(x){
     extra=`<div class="note">${s.status==="published"?"Posted 🎉":`In the posting queue${s.queue?` (#${esc(s.queue)})`:""} · posts at 11am on its day`}</div>${L.length?`<div class="act">${L.join("")}</div>`:""}`;
   }
   const t=st==="queued"?`added ${when(x.submitted_at)}`:st==="making"?`started ${when(x.started_at)}`:`finished ${when(x.finished_at)}`;
-  return `<div class="idea"><div class="top"><span class="t">${esc(x.idea)}</span><span class="type ${x.type==="channel"?"channel":"fun"}">${x.type==="channel"?"CHANNEL":"FUN"}</span></div>
+  return `<div class="idea"><div class="top"><span class="t">${esc(x.idea)}${x.voice&&x.voice.name?`<span class="vtag">🎙️ ${esc(x.voice.name)}</span>`:""}</span><span class="type ${x.type==="channel"?"channel":"fun"}">${x.type==="channel"?"CHANNEL":"FUN"}</span></div>
     ${x.details?`<div class="d">${esc(x.details)}</div>`:""}
     <div class="st"><span class="pill ${esc(st)}">${st==="making"?'<span class="spin"></span> ':""}${label}</span><span class="when">${esc(t)}</span></div>
     ${x.note?`<div class="note">${esc(x.note)}</div>`:""}${extra}
@@ -204,7 +237,7 @@ async function cancel(path,sha){
 $("send").onclick=async()=>{
   const idea=$("idea").value.trim(); if(!idea){$("idea").focus();return;}
   const now=new Date(), id=now.toISOString().replace(/[-:T]/g,"").slice(0,14).replace(/^(\d{8})/,"$1-")+"-"+Math.random().toString(36).slice(2,6);
-  const doc={id,idea,type,details:$("details").value.trim(),submitted_at:now.toISOString().replace(/\.\d+Z$/,"+00:00"),status:"queued"};
+  const doc={id,idea,type,details:$("details").value.trim(),...(voice?{voice:{id:voice.id,name:voice.name}}:{}),submitted_at:now.toISOString().replace(/\.\d+Z$/,"+00:00"),status:"queued"};
   $("send").disabled=true; $("send").textContent="Sending…";
   const r=await fetch(`${API}/contents/ideas/inbox/${id}.json`,{method:"PUT",headers:hdr(),
     body:JSON.stringify({message:`Idea Hub: ${idea.slice(0,60)}`,content:b64(JSON.stringify(doc,null,1)),branch:"main"})}).catch(()=>null);
