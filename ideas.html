@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Idea Hub">
+<link rel="apple-touch-icon" href="logo.png">
+<title>Idea Hub · Drawing What-If's</title>
+<style>
+:root{--bg:#0b0d12;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--txt:#eef0f5;--mut:#8a90a2;
+--or:#ff9a3c;--or2:#ff5f6d;--ok:#3ddc97;--bad:#ff5a6a;--vi:#8b7bff;--cy:#3cc8ff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt)}
+body{font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"SF Pro Text","Inter",sans-serif;min-height:100vh;
+padding:max(18px,env(safe-area-inset-top)) 16px 40px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;
+background:radial-gradient(40% 35% at 80% 8%,rgba(139,123,255,.18),transparent 70%),
+radial-gradient(35% 30% at 10% 35%,rgba(255,154,60,.14),transparent 70%),
+radial-gradient(40% 40% at 60% 100%,rgba(60,200,255,.10),transparent 70%);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-4%,3%) rotate(-6deg)}}
+main{max-width:620px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+header img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 2px rgba(139,123,255,.6),0 0 24px rgba(139,123,255,.35)}
+header .n{flex:1}header h1{margin:0;font-size:18px}
+header small{color:var(--mut);font-size:12px;letter-spacing:1.6px;text-transform:uppercase}
+.nav{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--txt);text-decoration:none;border:1px solid var(--line);
+padding:8px 11px;border-radius:99px;background:var(--panel)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+h4{margin:2px 0 12px;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:2px;text-transform:uppercase;color:var(--mut);
+display:flex;justify-content:space-between;align-items:center}
+.composer{position:relative;overflow:hidden}
+.composer:after{content:"";position:absolute;inset:0;border-radius:22px;padding:1px;pointer-events:none;
+background:linear-gradient(120deg,transparent 25%,var(--vi) 45%,var(--or) 55%,transparent 75%) 0 0/250% 100%;
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+animation:sweep 4s linear infinite}
+@keyframes sweep{to{background-position:-250% 0}}
+.big{width:100%;border:0;outline:0;background:transparent;color:var(--txt);font-family:inherit;font-size:24px;font-weight:700;line-height:1.2;resize:none;padding:4px 0;min-height:62px}
+.big::placeholder{color:#4b5062}
+.det{width:100%;border:1px solid var(--line);outline:0;background:rgba(0,0,0,.25);color:var(--txt);font-family:inherit;font-size:15px;line-height:1.4;
+border-radius:14px;padding:11px 12px;resize:vertical;min-height:70px;margin-top:6px}
+.det:focus{border-color:rgba(139,123,255,.6)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.seg button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:16px;padding:12px;background:rgba(255,255,255,.03);transition:all .25s}
+.seg b{display:block;font-size:15px}.seg span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.seg button.on[data-t=fun]{border-color:transparent;background:linear-gradient(135deg,rgba(139,123,255,.35),rgba(60,200,255,.18));box-shadow:0 0 22px rgba(139,123,255,.3)}
+.seg button.on[data-t=channel]{border-color:transparent;background:linear-gradient(135deg,rgba(255,154,60,.35),rgba(255,95,109,.2));box-shadow:0 0 22px rgba(255,120,80,.3)}
+.go{all:unset;cursor:pointer;display:block;width:100%;text-align:center;padding:15px;border-radius:16px;font-weight:800;font-size:16px;
+background:linear-gradient(90deg,var(--vi),var(--or));color:#0d0b14;box-shadow:0 8px 30px rgba(139,123,255,.35);box-sizing:border-box}
+.go:active{transform:scale(.985)}.go[disabled]{opacity:.5;pointer-events:none}
+.hint{color:var(--mut);font-size:12.5px;margin-top:10px;text-align:center}
+.idea{border-top:1px solid var(--line);padding:14px 0}
+.idea:first-of-type{border-top:0;padding-top:2px}
+.top{display:flex;gap:10px;align-items:flex-start}
+.top .t{flex:1;font-weight:700;font-size:16px;line-height:1.3}
+.type{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:1px;padding:5px 7px;border-radius:6px;white-space:nowrap;margin-top:2px}
+.type.fun{background:rgba(139,123,255,.22);color:#c3bbff}.type.channel{background:rgba(255,154,60,.2);color:#ffc690}
+.d{color:var(--mut);font-size:13px;margin-top:5px;overflow-wrap:anywhere}
+.st{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.pill{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.6px;padding:6px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.pill.making{color:#120e1a;border-color:transparent;background:linear-gradient(90deg,var(--vi),var(--or));position:relative}
+.pill.making:before{content:"";position:absolute;inset:-4px;border-radius:99px;border:2px solid rgba(139,123,255,.5);animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.15);opacity:0}}
+.pill.done{color:var(--ok);border-color:rgba(61,220,151,.45)}.pill.failed,.pill.declined{color:var(--bad);border-color:rgba(255,90,106,.5)}
+.pill.queued{color:var(--cy);border-color:rgba(60,200,255,.4)}
+.when{color:var(--mut);font-size:12px}
+.note{font-size:13px;margin-top:8px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.04);color:#c9cdd8}
+.act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;font-weight:600;font-size:13.5px;padding:9px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);text-decoration:none;color:var(--txt)}
+.btn.pri{background:linear-gradient(90deg,var(--vi),var(--cy));color:#0b0d12;border-color:transparent}
+video{width:100%;max-height:70vh;border-radius:16px;margin-top:10px;background:#000}
+.empty{color:var(--mut);font-size:14px}
+.setup p{color:#c9cdd8;margin:0 0 10px}.setup ol{margin:0 0 12px;padding-left:20px;color:#c9cdd8}.setup li{margin:4px 0}
+.setup code{font:12.5px ui-monospace,Menlo,monospace;background:rgba(255,255,255,.07);padding:2px 5px;border-radius:5px}
+.setup input{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--txt);border-radius:12px;padding:12px;font:14px ui-monospace,Menlo,monospace;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1b1f2a;border:1px solid var(--line);
+padding:12px 16px;border-radius:14px;font-weight:600;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;z-index:9;max-width:90vw;opacity:0;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}footer a{color:var(--mut)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style></head>
+<body><main>
+<header>
+  <img src="logo.png" alt="">
+  <div class="n"><small>Drawing What-If's</small><h1>Idea Hub</h1></div>
+  <a class="nav" href="status.html">Control Room →</a>
+</header>
+
+<section class="card setup" id="setup" hidden>
+  <h4>Connect this device</h4>
+  <p>The Idea Hub saves ideas to your private What-if-shorts repo, so it needs a GitHub key. It stays on this device only.</p>
+  <ol>
+    <li>Open <b>github.com/settings/personal-access-tokens/new</b></li>
+    <li>Name it <code>idea-hub</code>, choose the longest expiration</li>
+    <li><b>Only select repositories</b> → <code>What-if-shorts</code></li>
+    <li><b>Repository permissions → Contents → Read and write</b></li>
+    <li><b>Generate token</b>, copy it, paste it below</li>
+  </ol>
+  <input id="tok" type="password" placeholder="github_pat_…" autocomplete="off">
+  <button class="go" id="saveTok">Connect</button>
+</section>
+
+<div id="app" hidden>
+<section class="card composer">
+  <h4>New idea <span id="next"></span></h4>
+  <textarea class="big" id="idea" rows="2" placeholder="What if…"></textarea>
+  <textarea class="det" id="details" rows="2" placeholder="Details (optional): who's in it, jokes to include, the twist…"></textarea>
+  <div class="seg">
+    <button data-t="fun" class="on"><b>🎉 Just for fun</b><span>Private. Never posted.</span></button>
+    <button data-t="channel"><b>📺 For the channel</b><span>Joins the posting queue.</span></button>
+  </div>
+  <button class="go" id="send">Shoot it into a video ✨</button>
+  <div class="hint" id="hint">The idea worker picks new ideas up every hour.</div>
+</section>
+
+<section class="card"><h4>In the works</h4><div id="work"></div></section>
+<section class="card"><h4>Finished</h4><div id="done"></div></section>
+<footer>Live · refreshes by itself · <a href="#" id="forget">disconnect this device</a></footer>
+</div>
+<div class="toast" id="toast"></div>
+</main>
+<script>
+const OWNER="JacobJacob007", REPO="What-if-shorts", API=`https://api.github.com/repos/${OWNER}/${REPO}`;
+const WORKER_MIN=18;   // minute past each hour the idea worker runs
+let TOKEN=localStorage.getItem("whatif_idea_token")||"", type="fun", items={}, lastLoad=0, videos={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3200);};
+const hdr=(raw)=>({Authorization:"Bearer "+TOKEN,Accept:raw?"application/vnd.github.raw+json":"application/vnd.github+json"});
+const b64=s=>{const b=new TextEncoder().encode(s);let x="";b.forEach(c=>x+=String.fromCharCode(c));return btoa(x);};
+const when=iso=>iso?new Date(iso).toLocaleString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+
+function show(){ $("setup").hidden=!!TOKEN; $("app").hidden=!TOKEN; if(TOKEN)load(); }
+$("saveTok").onclick=async()=>{
+  TOKEN=$("tok").value.trim(); if(!TOKEN)return;
+  const r=await fetch(API,{headers:hdr()}).catch(()=>null);
+  if(!r||!r.ok){toast("That key didn't work. Check it has Contents access to What-if-shorts.");TOKEN="";return;}
+  localStorage.setItem("whatif_idea_token",TOKEN); toast("Connected ✓"); show();
+};
+$("forget").onclick=e=>{e.preventDefault();if(confirm("Remove the key from this device?")){localStorage.removeItem("whatif_idea_token");TOKEN="";show();}};
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{type=b.dataset.t;document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));});
+
+async function load(){
+  lastLoad=Date.now();
+  const r=await fetch(`${API}/contents/ideas/inbox?ref=main&t=${Date.now()}`,{headers:hdr(),cache:"no-store"}).catch(()=>null);
+  if(!r)return; if(r.status===401){toast("Your GitHub key expired: connect again.");localStorage.removeItem("whatif_idea_token");TOKEN="";return show();}
+  if(!r.ok)return;
+  const list=(await r.json()).filter(f=>f.name.endsWith(".json")), keep={};
+  await Promise.all(list.map(async f=>{
+    if(items[f.name]&&items[f.name]._sha===f.sha){keep[f.name]=items[f.name];return;}
+    const x=await fetch(`${API}/contents/${f.path}?ref=main`,{headers:hdr(true),cache:"no-store"}).then(r=>r.json()).catch(()=>null);
+    if(x){x._sha=f.sha;x._path=f.path;
+      if(x.type==="channel"&&x.script){const s=await fetch(`${API}/contents/${x.script}?ref=main`,{headers:hdr(true),cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+        if(s)x._s={status:s.status,queue:s.queue,yt:s.youtube_id,tt:s.tiktok_url,ig:s.instagram_url,title:s.title};}
+      keep[f.name]=x;}
+  }));
+  items=keep; render();
+}
+
+function card(x){
+  const st=x.status||"queued", label={queued:"QUEUED",making:"MAKING IT",done:"DONE",failed:"FAILED",declined:"DECLINED"}[st]||st.toUpperCase();
+  let extra="";
+  if(st==="done"&&x.type==="fun"&&x.video){
+    extra=videos[x.id]?`<video src="${videos[x.id]}" controls playsinline></video><div class="act"><a class="btn pri" href="${videos[x.id]}" download="${esc(x.video.split("/").pop())}">⬇ Save video</a></div>`
+      :`<div class="act"><button class="btn pri" data-play="${esc(x.id)}">▶ Play${x.duration?` · ${Math.round(x.duration)}s`:""}</button></div>`;
+  }
+  if(st==="done"&&x.type==="channel"){
+    const s=x._s||{}, L=[];
+    if(s.yt)L.push(`<a class="btn" target="_blank" href="https://youtube.com/shorts/${esc(s.yt)}">▶ YouTube</a>`);
+    if(s.tt&&String(s.tt).startsWith("http"))L.push(`<a class="btn" target="_blank" href="${esc(s.tt)}">♪ TikTok</a>`);
+    if(s.ig&&String(s.ig).startsWith("http"))L.push(`<a class="btn" target="_blank" href="${esc(s.ig)}">◎ Instagram</a>`);
+    extra=`<div class="note">${s.status==="published"?"Posted 🎉":`In the posting queue${s.queue?` (#${esc(s.queue)})`:""} · posts at 11am on its day`}</div>${L.length?`<div class="act">${L.join("")}</div>`:""}`;
+  }
+  const t=st==="queued"?`added ${when(x.submitted_at)}`:st==="making"?`started ${when(x.started_at)}`:`finished ${when(x.finished_at)}`;
+  return `<div class="idea"><div class="top"><span class="t">${esc(x.idea)}</span><span class="type ${x.type==="channel"?"channel":"fun"}">${x.type==="channel"?"CHANNEL":"FUN"}</span></div>
+    ${x.details?`<div class="d">${esc(x.details)}</div>`:""}
+    <div class="st"><span class="pill ${esc(st)}">${st==="making"?'<span class="spin"></span> ':""}${label}</span><span class="when">${esc(t)}</span></div>
+    ${x.note?`<div class="note">${esc(x.note)}</div>`:""}${extra}
+    ${st==="queued"?`<div class="act"><button class="btn" data-cancel="${esc(x._path)}" data-sha="${esc(x._sha)}">Cancel</button></div>`:""}</div>`;
+}
+function render(){
+  const all=Object.values(items).sort((a,b)=>String(b.submitted_at).localeCompare(String(a.submitted_at)));
+  const w=all.filter(x=>["queued","making"].includes(x.status||"queued")), d=all.filter(x=>!w.includes(x));
+  $("work").innerHTML=w.length?w.map(card).join(""):`<div class="empty">Nothing in the works. Drop an idea above.</div>`;
+  $("done").innerHTML=d.length?d.map(card).join(""):`<div class="empty">Finished videos show up here.</div>`;
+  document.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>play(b.dataset.play,b));
+  document.querySelectorAll("[data-cancel]").forEach(b=>b.onclick=()=>cancel(b.dataset.cancel,b.dataset.sha));
+}
+async function play(id,b){
+  const x=Object.values(items).find(i=>i.id===id); if(!x)return;
+  b.innerHTML='<span class="spin"></span> Loading video…';
+  const r=await fetch(`${API}/contents/${x.video}?ref=main`,{headers:hdr(true)}).catch(()=>null);
+  if(!r||!r.ok){b.textContent="Couldn't load it — try again";return;}
+  videos[id]=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:"video/mp4"})); render();
+}
+async function cancel(path,sha){
+  if(!confirm("Cancel this idea?"))return;
+  const r=await fetch(`${API}/contents/${path}`,{method:"DELETE",headers:hdr(),body:JSON.stringify({message:"Idea Hub: cancel idea",sha,branch:"main"})});
+  if(r.ok){toast("Cancelled");delete items[path.split("/").pop()];render();}else toast("Couldn't cancel (it may have started already).");
+}
+$("send").onclick=async()=>{
+  const idea=$("idea").value.trim(); if(!idea){$("idea").focus();return;}
+  const now=new Date(), id=now.toISOString().replace(/[-:T]/g,"").slice(0,14).replace(/^(\d{8})/,"$1-")+"-"+Math.random().toString(36).slice(2,6);
+  const doc={id,idea,type,details:$("details").value.trim(),submitted_at:now.toISOString().replace(/\.\d+Z$/,"+00:00"),status:"queued"};
+  $("send").disabled=true; $("send").textContent="Sending…";
+  const r=await fetch(`${API}/contents/ideas/inbox/${id}.json`,{method:"PUT",headers:hdr(),
+    body:JSON.stringify({message:`Idea Hub: ${idea.slice(0,60)}`,content:b64(JSON.stringify(doc,null,1)),branch:"main"})}).catch(()=>null);
+  $("send").disabled=false; $("send").textContent="Shoot it into a video ✨";
+  if(r&&r.ok){$("idea").value="";$("details").value="";toast(type==="fun"?"🎉 Sent! Your fun video is in the queue.":"📺 Sent! It'll join the posting queue.");
+    const j=await r.json(); doc._sha=j.content.sha; doc._path=j.content.path; items[`${id}.json`]=doc; render();}
+  else toast("Couldn't send it. Check your connection or reconnect the key.");
+};
+function nextRun(){
+  const n=new Date(), m=n.getMinutes(), s=n.getSeconds();
+  let mins=(WORKER_MIN-m+60)%60; let secs=mins*60-s; if(secs<=0)secs+=3600;
+  return `${Math.floor(secs/60)}m ${String(secs%60).padStart(2,"0")}s`;
+}
+setInterval(()=>{ if(!TOKEN)return;
+  $("next").textContent="next pickup in "+nextRun();
+  const busy=Object.values(items).some(x=>["queued","making"].includes(x.status));
+  if(document.visibilityState==="visible"&&Date.now()-lastLoad>(busy?20e3:60e3))load(); },1000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&TOKEN)load();});
+show();
+</script>
+</body></html>
