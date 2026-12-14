@@ -113,7 +113,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}footer 
     <button data-t="channel"><b>📺 For the channel</b><span>Joins the posting queue.</span></button>
   </div>
   <button class="go" id="send">Shoot it into a video ✨</button>
-  <div class="hint" id="hint">The idea worker picks new ideas up every hour.</div>
+  <div class="hint" id="hint">Production starts within about a minute. Fun videos take ~20 min, channel videos ~30.</div>
 </section>
 
 <section class="card"><h4>In the works</h4><div id="work"></div></section>
@@ -219,7 +219,7 @@ function nextRun(){
   return `${Math.floor(secs/60)}m ${String(secs%60).padStart(2,"0")}s`;
 }
 setInterval(()=>{ if(!TOKEN)return;
-  $("next").textContent="next pickup in "+nextRun();
+  $("next").textContent="backup check in "+nextRun();
   const busy=Object.values(items).some(x=>["queued","making"].includes(x.status));
   if(document.visibilityState==="visible"&&Date.now()-lastLoad>(busy?20e3:60e3))load(); },1000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&TOKEN)load();});
