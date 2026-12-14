@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stuff from our videos · Drawing What-If's</title>
+<style>
+body{margin:0;background:#f4a23c;color:#1c1c1f;font:17px/1.5 system-ui,-apple-system,sans-serif;padding:20px}
+main{max-width:640px;margin:0 auto}
+header{text-align:center;margin:8px 0 20px}header img{width:110px;height:110px;border-radius:50%;border:4px solid #1c1c1f}
+h1{margin:10px 0 4px;font-size:30px}header p{margin:0}
+section{background:#fff7ea;border-radius:18px;padding:18px 18px 8px;margin:0 0 16px}
+h2{margin:0 0 4px;font-size:20px}h2 a{font-size:14px;font-weight:500;color:#b85f00}
+a.item{display:block;text-decoration:none;color:inherit;border:2px solid #1c1c1f;border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}
+a.item:active{background:#ffe7c4}a.item b{display:block}a.item span{font-size:14px;color:#555}
+footer{font-size:13px;text-align:center;color:#3a2a10;margin:20px 0}
+</style></head>
+<body><main>
+<header><img src="logo.png" alt="Drawing What-If's logo"><h1>Stuff from our videos</h1><p>Things that go with each What-If episode.</p></header>
+<div id="list">Loading…</div>
+<footer id="disc"></footer>
+<footer><a href="index.html" style="color:#3a2a10">About</a> · <a href="privacy.html" style="color:#3a2a10">Privacy</a></footer>
+</main>
+<script>
+fetch("picks.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+  const tag=(d.amazon_tag||"").trim(), esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const link=q=>"https://www.amazon.com/s?k="+encodeURIComponent(q)+(tag?"&tag="+encodeURIComponent(tag):"");
+  document.getElementById("list").innerHTML=d.episodes.map(e=>`<section><h2>${esc(e.title)}${e.youtube_id?` <a href="https://youtube.com/shorts/${esc(e.youtube_id)}">watch ▶</a>`:""}</h2>`+
+    e.items.map(i=>`<a class="item" href="${link(i.query)}" target="_blank" rel="noopener sponsored"><b>${esc(i.name)}</b><span>${esc(i.why)}</span></a>`).join("")+`</section>`).join("");
+  document.getElementById("disc").textContent=tag?"As an Amazon Associate, Drawing What-If's earns from qualifying purchases.":"";
+});
+</script>
+</body></html>
