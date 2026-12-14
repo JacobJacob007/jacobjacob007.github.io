@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="What-If HQ">
+<link rel="apple-touch-icon" href="logo.png">
+<title>Control Room · Drawing What-If's</title>
+<style>
+:root{--bg:#0b0d12;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--txt:#eef0f5;--mut:#8a90a2;
+--or:#ff9a3c;--or2:#ff5f6d;--ok:#3ddc97;--bad:#ff5a6a;--skip:#6b7183}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt)}
+body{font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"SF Pro Text","Inter",sans-serif;min-height:100vh;
+padding:max(18px,env(safe-area-inset-top)) 16px 40px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;
+background:radial-gradient(40% 35% at 20% 10%,rgba(255,154,60,.18),transparent 70%),
+radial-gradient(35% 30% at 85% 30%,rgba(255,95,109,.12),transparent 70%),
+radial-gradient(40% 40% at 50% 100%,rgba(90,110,255,.10),transparent 70%);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,3%) rotate(6deg)}}
+main{max-width:620px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+header img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,154,60,.6),0 0 24px rgba(255,154,60,.35)}
+header .n{flex:1}header h1{margin:0;font-size:18px;letter-spacing:.2px}
+header small{color:var(--mut);font-size:12px;letter-spacing:1.6px;text-transform:uppercase}
+.live{display:flex;align-items:center;gap:7px;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);
+border:1px solid var(--line);padding:7px 10px;border-radius:99px;background:var(--panel)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:blink 1.6s infinite}
+.live.stale i{background:var(--skip);box-shadow:none;animation:none}
+@keyframes blink{50%{opacity:.35}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero{position:relative;overflow:hidden;padding:22px 20px}
+.hero:after{content:"";position:absolute;inset:0;border-radius:22px;padding:1px;pointer-events:none;
+background:linear-gradient(120deg,transparent 20%,var(--or) 45%,var(--or2) 55%,transparent 80%) 0 0/250% 100%;
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+animation:sweep 3.2s linear infinite;opacity:0}
+.hero.running:after{opacity:1}
+@keyframes sweep{to{background-position:-250% 0}}
+.eyebrow{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:2px;text-transform:uppercase;color:var(--or)}
+.hero h2{margin:10px 0 4px;font-size:27px;line-height:1.15;letter-spacing:-.3px}
+.hero .sub{color:var(--mut)}
+.hero .vid{margin-top:14px;display:flex;align-items:center;gap:10px;font-weight:600}
+.badge{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:1px;background:linear-gradient(90deg,var(--or),var(--or2));
+color:#14100c;padding:5px 7px;border-radius:6px;white-space:nowrap}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:16px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--or),var(--or2));
+transition:width .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px rgba(255,120,80,.6)}
+.steps{list-style:none;margin:0;padding:6px 4px}
+.step{position:relative;display:flex;gap:14px;padding:12px 10px 12px 6px;border-radius:16px;transition:background .4s}
+.step:not(:last-child):before{content:"";position:absolute;left:27px;top:52px;bottom:-12px;width:2px;background:var(--line)}
+.step.done:not(:last-child):before{background:linear-gradient(var(--ok),rgba(61,220,151,.25))}
+.ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;
+background:rgba(255,255,255,.05);border:1px solid var(--line);position:relative;z-index:1;transition:all .4s}
+.step.active{background:linear-gradient(90deg,rgba(255,154,60,.14),rgba(255,95,109,.04) 70%,transparent)}
+.step.active .ic{border-color:transparent;background:linear-gradient(135deg,var(--or),var(--or2));
+box-shadow:0 0 0 4px rgba(255,154,60,.15),0 0 28px rgba(255,120,80,.55)}
+.step.active.running .ic:after{content:"";position:absolute;inset:-7px;border-radius:18px;border:2px solid rgba(255,154,60,.55);animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}
+.step.done .ic{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.4)}
+.step.failed .ic{background:rgba(255,90,106,.14);border-color:rgba(255,90,106,.5)}
+.step.skipped .ic{opacity:.5}
+.body{flex:1;min-width:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.step h3{margin:2px 0 0;font-size:16px}
+.step .meta{color:var(--mut);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.chip{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.6px;padding:5px 8px;border-radius:99px;white-space:nowrap;
+border:1px solid var(--line);color:var(--mut)}
+.chip.running{color:#1a120a;background:linear-gradient(90deg,var(--or),var(--or2));border-color:transparent}
+.chip.done{color:var(--ok);border-color:rgba(61,220,151,.4)}
+.chip.failed{color:var(--bad);border-color:rgba(255,90,106,.5)}
+.chip.next{color:var(--or);border-color:rgba(255,154,60,.45)}
+.dots i{display:inline-block;width:4px;height:4px;margin-left:3px;border-radius:50%;background:currentColor;animation:dot 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes dot{50%{opacity:.2}}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.links a{flex:1;min-width:120px;text-align:center;text-decoration:none;color:var(--txt);font-weight:600;font-size:14px;
+padding:11px 10px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.links a:active{transform:scale(.98)}
+h4{margin:2px 0 10px;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+.q{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}.q .num{font:700 13px ui-monospace,Menlo,monospace;color:var(--or);width:22px}
+.q .t{flex:1;font-weight:600;font-size:14px}
+.h{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.h:first-of-type{border-top:0}.h .d{width:84px;color:var(--mut);font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.h .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pips{display:flex;gap:4px}.pips i{width:9px;height:9px;border-radius:3px;background:rgba(255,255,255,.1)}
+.pips i.done{background:var(--ok)}.pips i.failed{background:var(--bad)}.pips i.skipped{background:var(--skip)}.pips i.running{background:var(--or)}
+.empty{color:var(--mut);font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
+.mono{font-family:ui-monospace,Menlo,monospace}
+</style></head>
+<body><main>
+<header>
+  <img src="logo.png" alt="">
+  <div class="n"><small>Drawing What-If's</small><h1>Control Room</h1></div>
+  <div class="live" id="live"><i></i><span id="clock">--:--</span></div>
+</header>
+
+<section class="card hero" id="hero">
+  <div class="eyebrow" id="eyebrow">Connecting</div>
+  <h2 id="headline">Loading today's run…</h2>
+  <div class="sub" id="sub"></div>
+  <div class="vid" id="vid"></div>
+  <div class="bar"><b id="bar"></b></div>
+  <div class="links" id="links"></div>
+</section>
+
+<section class="card"><h4>Today's pipeline</h4><ol class="steps" id="steps"></ol></section>
+<section class="card"><h4>Up next in the queue</h4><div id="queue"></div></section>
+<section class="card"><h4>Last 7 days</h4><div id="hist"></div></section>
+<footer id="foot">Updates live · times are Central (Chicago)</footer>
+</main>
+<script>
+const TZ="America/Chicago";
+const STEPS=[
+ {k:"script", ic:"✍️", name:"Writing the script", done:"Script written", at:[5,23]},
+ {k:"video",  ic:"🎬", name:"Animating the video", done:"Video created", at:[5,40]},
+ {k:"youtube",ic:"▶️", name:"Posting to YouTube", done:"Live on YouTube", at:[11,0]},
+ {k:"social", ic:"📲", name:"Posting to TikTok + Instagram", done:"Live on TikTok + Instagram", at:[11,5]},
+];
+const LABEL={waiting:"WAITING",running:"LIVE NOW",done:"DONE",failed:"FAILED",skipped:"SKIPPED"};
+let S=null, lastFetch=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function chi(d=new Date()){const p=new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(d).reduce((o,x)=>(o[x.type]=x.value,o),{});
+  return {day:`${p.year}-${p.month}-${p.day}`,h:+p.hour%24,m:+p.minute,s:+p.second};}
+function fmtTime(iso){return iso?new Date(iso).toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"}):"";}
+function hm(h,m){const d=new Date(2000,0,1,h,m);return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});}
+function ago(iso){if(!iso)return"";const s=Math.max(0,(Date.now()-new Date(iso))/1000);
+  return s<60?"just now":s<3600?`${Math.floor(s/60)} min ago`:s<86400?`${Math.floor(s/3600)} h ago`:`${Math.floor(s/86400)} d ago`;}
+function until(h,m){const c=chi();let sec=(h*3600+m*60)-(c.h*3600+c.m*60+c.s);if(sec<0)sec+=86400;
+  const H=Math.floor(sec/3600),M=Math.floor(sec%3600/60),s=sec%60;return H?`${H}h ${M}m`:M?`${M}m ${String(s).padStart(2,"0")}s`:`${s}s`;}
+
+async function load(){
+  lastFetch=Date.now();
+  const urls=["https://api.github.com/repos/JacobJacob007/jacobjacob007.github.io/contents/status.json?ref=main",
+              "status.json?t="+Date.now()];
+  for(const [i,u] of urls.entries()){
+    try{const r=await fetch(u,{cache:"no-store",headers:i?{}:{Accept:"application/vnd.github.raw+json"}});
+      if(r.status===404&&i===0){S={};break;}
+      if(!r.ok)continue; S=await r.json(); break;}catch(e){}
+  }
+  render();
+}
+
+function today(){
+  const c=chi(), st=S&&S.day===c.day?S.steps||{}:{};
+  return STEPS.map(x=>({...x,...(st[x.k]||{state:"waiting"})}));
+}
+
+function render(){
+  if(!S)return;
+  const c=chi(), steps=today(), fresh=S.day===c.day;
+  let ai=steps.findIndex(x=>x.state==="running");
+  const running=ai>=0;
+  if(!running){ai=steps.findIndex(x=>x.state==="waiting"||x.state==="failed");}
+  const allDone=ai<0;
+  const doneN=steps.filter(x=>x.state==="done"||x.state==="skipped").length;
+  $("bar").style.width=(running?(doneN+.5):doneN)/steps.length*100+"%";
+
+  // hero
+  const hero=$("hero"); hero.classList.toggle("running",running);
+  const a=allDone?null:steps[ai];
+  if(allDone){
+    $("eyebrow").textContent="All done for today";
+    $("headline").textContent="Today's video is live everywhere 🎉";
+    $("sub").textContent="Next run starts at "+hm(5,23)+" · in "+until(5,23);
+  }else if(a.state==="failed"){
+    $("eyebrow").textContent="Needs a look";
+    $("headline").textContent=a.name+" failed";
+    $("sub").textContent=a.detail||"Open GitHub Actions or tell Claude.";
+  }else if(running){
+    $("eyebrow").innerHTML='Happening now<span class="dots"><i></i><i></i><i></i></span>';
+    $("headline").textContent=a.name;
+    $("sub").textContent=(a.detail?a.detail+" · ":"")+"started "+fmtTime(a.at);
+  }else{
+    $("eyebrow").textContent="Up next";
+    $("headline").textContent=a.name;
+    $("sub").textContent="Scheduled "+hm(...a.at)+" · in "+until(...a.at);
+  }
+  const vt=(a&&a.title)||[...steps].reverse().find(x=>x.title)?.title||"";
+  const qm=(S.queue||[]).find(x=>x.title===vt), bd=qm&&qm.badge?qm.badge.replace("WHAT IF? · ",""):"";
+  $("vid").innerHTML=vt?`${bd?`<span class="badge">${esc(bd)}</span>`:""}${esc(vt)}`:"";
+  const L=fresh?S.links||{}:{};
+  $("links").innerHTML=[["youtube","▶ YouTube"],["tiktok","♪ TikTok"],["instagram","◎ Instagram"]]
+    .filter(([k])=>L[k]).map(([k,n])=>`<a href="${esc(L[k])}" target="_blank" rel="noopener">${n}</a>`).join("");
+
+  // steps
+  $("steps").innerHTML=steps.map((x,i)=>{
+    const isA=i===ai, chip=x.state==="waiting"?(isA?`<span class="chip next">${esc(until(...x.at))}</span>`:`<span class="chip">${hm(...x.at)}</span>`)
+      :`<span class="chip ${x.state}">${LABEL[x.state]}</span>`;
+    const meta=x.state==="done"?`${esc(x.title||"")}${x.title?" · ":""}${fmtTime(x.at)}`
+      :x.state==="waiting"?`Scheduled ${hm(...x.at)}`:`${esc(x.detail||x.title||"")}${x.at?" · "+fmtTime(x.at):""}`;
+    return `<li class="step ${x.state} ${isA?"active":""}"><div class="ic">${x.state==="done"?"✓":x.state==="failed"?"!":x.ic}</div>
+      <div class="body"><div class="row"><h3>${x.state==="done"?x.done:x.name}</h3>${chip}</div><div class="meta">${meta}</div></div></li>`;}).join("");
+
+  // queue
+  const q=S.queue||[];
+  $("queue").innerHTML=q.length?q.map((x,i)=>`<div class="q"><span class="num">${i+1}</span><span class="t">${esc(x.title)}</span>${x.badge?`<span class="badge">${esc(x.badge.replace("WHAT IF? · ",""))}</span>`:""}</div>`).join("")
+    :`<div class="empty">Nothing queued yet — the morning run makes the next one.</div>`;
+
+  // history
+  const H=(S.history||[]).slice(0,7);
+  $("hist").innerHTML=H.length?H.map(h=>{const t=(h.steps.youtube||{}).title||(h.steps.script||{}).title||"";
+    const d=new Date(h.day+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+    return `<div class="h"><span class="d">${d}</span><span class="t">${esc(t)}</span><span class="pips">${STEPS.map(s=>`<i class="${(h.steps[s.k]||{}).state||""}" title="${s.name}"></i>`).join("")}</span></div>`;}).join("")
+    :`<div class="empty">History fills in from tomorrow.</div>`;
+
+  const stale=!S.updated||(Date.now()-new Date(S.updated))>36*3600e3;
+  $("live").classList.toggle("stale",stale);
+  $("foot").textContent=`Updated ${S.updated?ago(S.updated):"never"} · times are Central (Chicago)`;
+}
+
+function tick(){
+  const c=chi(); $("clock").textContent=`${((c.h+11)%12)+1}:${String(c.m).padStart(2,"0")}:${String(c.s).padStart(2,"0")} CT`;
+  render();
+  const running=S&&today().some(x=>x.state==="running");
+  if(document.visibilityState==="visible"&&Date.now()-lastFetch>(running?30e3:60e3))load();
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")load();});
+load(); setInterval(tick,1000);
+</script>
+</body></html>
