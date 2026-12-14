@@ -8,7 +8,9 @@
    "title": "What If The Moon Disappeared?"
   },
   "video": {
-   "state": "waiting"
+   "state": "running",
+   "at": "2026-12-14T11:25:12+00:00",
+   "detail": "Voice + storyboard"
   },
   "youtube": {
    "state": "waiting"
@@ -25,5 +27,5 @@
    "badge": "WHAT IF? · SPACE #1"
   }
  ],
- "updated": "2026-12-14T11:25:10+00:00"
+ "updated": "2026-12-14T11:25:12+00:00"
 }
