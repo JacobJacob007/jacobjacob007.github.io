@@ -13,8 +13,8 @@
    "detail": "Queued #3"
   },
   "youtube": {
-   "state": "running",
-   "at": "2026-12-14T17:47:07+00:00",
+   "state": "done",
+   "at": "2026-12-14T17:48:10+00:00",
    "title": "What If The Sun Disappeared? ☀️",
    "detail": "Rendering and uploading"
   },
@@ -22,18 +22,15 @@
    "state": "waiting"
   }
  },
- "links": {},
+ "links": {
+  "youtube": "https://youtube.com/shorts/igfgSW0ByXA"
+ },
  "queue": [
-  {
-   "title": "What If The Sun Disappeared? ☀️",
-   "queue": 2,
-   "badge": "WHAT IF? · SPACE #1"
-  },
   {
    "title": "What If The Moon Disappeared? 🌙",
    "queue": 3,
    "badge": "WHAT IF? · SPACE #2"
   }
  ],
- "updated": "2026-12-14T17:47:07+00:00"
+ "updated": "2026-12-14T17:48:10+00:00"
 }
