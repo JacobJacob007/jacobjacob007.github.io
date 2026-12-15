@@ -8,7 +8,9 @@
    "title": "What If Everyone On Earth Jumped At Once?"
   },
   "video": {
-   "state": "waiting"
+   "state": "running",
+   "at": "2026-12-15T11:25:37+00:00",
+   "detail": "Voice + storyboard"
   },
   "youtube": {
    "state": "waiting"
@@ -25,7 +27,7 @@
    "badge": "WHAT IF? · SPACE #2"
   }
  ],
- "updated": "2026-12-15T11:25:35+00:00",
+ "updated": "2026-12-15T11:25:37+00:00",
  "history": [
   {
    "day": "2026-12-14",
