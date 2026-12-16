@@ -8,29 +8,26 @@
    "state": "waiting"
   },
   "youtube": {
-   "state": "running",
-   "at": "2026-12-16T06:58:52+00:00",
-   "title": "What If Everyone On Earth Jumped At Once? 🦘",
+   "state": "done",
+   "at": "2026-12-16T07:00:19+00:00",
+   "title": "What If Zuckerberg Fought Verity? 😃🥋",
    "detail": "Rendering and uploading"
   },
   "social": {
    "state": "waiting"
   }
  },
- "links": {},
+ "links": {
+  "youtube": "https://youtube.com/shorts/52f1P9WUCAg"
+ },
  "queue": [
   {
    "title": "What If Everyone On Earth Jumped At Once? 🦘",
    "queue": 4,
    "badge": "WHAT IF? · HUMANS #1"
-  },
-  {
-   "title": "What If Zuckerberg Fought Verity? 😃🥋",
-   "queue": 6,
-   "badge": "WHAT IF? · ZUCK #2"
   }
  ],
- "updated": "2026-12-16T06:58:52+00:00",
+ "updated": "2026-12-16T07:00:19+00:00",
  "history": [
   {
    "day": "2026-12-15",
