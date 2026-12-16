@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If Every Bee Disappeared?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Bee hotel",
+     "query": "bee hotel for solitary bees",
+     "why": "Give the real pollinators a place to stay. They've earned it."
+    },
+    {
+     "name": "Wildflower seed mix",
+     "query": "pollinator wildflower seed mix",
+     "why": "Plant a bee buffet and keep the apples coming."
+    },
+    {
+     "name": "Kids' bug viewer",
+     "query": "bug viewer magnifier for kids",
+     "why": "Get a close look at the tiny workers behind your breakfast."
+    }
+   ]
+  },
+  {
    "title": "What If Everyone On Earth Jumped At Once?",
    "youtube_id": "",
    "items": [
@@ -25,7 +46,7 @@
   },
   {
    "title": "What If The Moon Disappeared?",
-   "youtube_id": "",
+   "youtube_id": "vQfjQMfqSFE",
    "items": [
     {
      "name": "Moon lamp",
