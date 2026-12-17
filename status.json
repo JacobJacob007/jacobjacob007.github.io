@@ -13,8 +13,8 @@
    "detail": "Queued #9"
   },
   "youtube": {
-   "state": "running",
-   "at": "2026-12-17T16:36:45+00:00",
+   "state": "done",
+   "at": "2026-12-17T16:38:10+00:00",
    "title": "What If Everyone On Earth Jumped At Once? 🦘",
    "detail": "Rendering and uploading"
   },
@@ -22,13 +22,10 @@
    "state": "waiting"
   }
  },
- "links": {},
+ "links": {
+  "youtube": "https://youtube.com/shorts/UcF6v6w3t_Y"
+ },
  "queue": [
-  {
-   "title": "What If Everyone On Earth Jumped At Once? 🦘",
-   "queue": 4,
-   "badge": "WHAT IF? · HUMANS #1"
-  },
   {
    "title": "What If Every Bee Disappeared? 🐝",
    "queue": 7,
@@ -40,7 +37,7 @@
    "badge": "WHAT IF? · HUMANS #2"
   }
  ],
- "updated": "2026-12-17T16:36:45+00:00",
+ "updated": "2026-12-17T16:38:10+00:00",
  "history": [
   {
    "day": "2026-12-16",
