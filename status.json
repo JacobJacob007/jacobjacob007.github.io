@@ -1,34 +1,22 @@
 {
- "day": "2026-12-16",
+ "day": "2026-12-17",
  "steps": {
   "script": {
-   "state": "done",
-   "at": "2026-12-16T11:25:03+00:00",
-   "detail": "Picking today's idea",
-   "title": "What If Every Bee Disappeared?"
+   "state": "running",
+   "at": "2026-12-17T11:23:42+00:00",
+   "detail": "Picking today's idea"
   },
   "video": {
-   "state": "done",
-   "at": "2026-12-16T11:50:20+00:00",
-   "detail": "Queued #7",
-   "title": "What If Every Bee Disappeared? 🐝"
+   "state": "waiting"
   },
   "youtube": {
-   "state": "done",
-   "at": "2026-12-16T19:46:47+00:00",
-   "title": "What If You Played QB For One NFL Play? 🏈",
-   "detail": "Rendering and uploading"
+   "state": "waiting"
   },
   "social": {
-   "state": "done",
-   "at": "2026-12-16T19:49:03+00:00",
-   "title": "What If You Played QB For One NFL Play? 🏈",
-   "detail": "Sending the 1-minute cut"
+   "state": "waiting"
   }
  },
- "links": {
-  "youtube": "https://youtube.com/shorts/BmgBv87gU-U"
- },
+ "links": {},
  "queue": [
   {
    "title": "What If Everyone On Earth Jumped At Once? 🦘",
@@ -41,8 +29,32 @@
    "badge": "WHAT IF? · ANIMALS #1"
   }
  ],
- "updated": "2026-12-16T19:49:03+00:00",
+ "updated": "2026-12-17T11:23:42+00:00",
  "history": [
+  {
+   "day": "2026-12-16",
+   "steps": {
+    "script": {
+     "state": "done",
+     "title": "What If Every Bee Disappeared?"
+    },
+    "video": {
+     "state": "done",
+     "title": "What If Every Bee Disappeared? 🐝"
+    },
+    "youtube": {
+     "state": "done",
+     "title": "What If You Played QB For One NFL Play? 🏈"
+    },
+    "social": {
+     "state": "done",
+     "title": "What If You Played QB For One NFL Play? 🏈"
+    }
+   },
+   "links": {
+    "youtube": "https://youtube.com/shorts/BmgBv87gU-U"
+   }
+  },
   {
    "day": "2026-12-15",
    "steps": {
