@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If You Jumped Into A Hole Through The Earth?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Earth layers model",
+     "query": "earth layers model for kids",
+     "why": "Crust, mantle, liquid-metal core: see every layer you'd fall through, no burns included."
+    },
+    {
+     "name": "Kids' globe",
+     "query": "world globe for kids",
+     "why": "Find your spot, then find the other side. Spoiler: it's probably ocean."
+    },
+    {
+     "name": "Compass",
+     "query": "kids compass for hiking",
+     "why": "It points north thanks to that swirling iron ocean deep below your feet."
+    }
+   ]
+  },
+  {
    "title": "What If Every Human Vanished Tomorrow?",
    "youtube_id": "",
    "items": [
@@ -46,7 +67,7 @@
   },
   {
    "title": "What If Everyone On Earth Jumped At Once?",
-   "youtube_id": "",
+   "youtube_id": "UcF6v6w3t_Y",
    "items": [
     {
      "name": "Kids' mini trampoline",
