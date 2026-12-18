@@ -13,8 +13,8 @@
    "detail": "Queued #10"
   },
   "youtube": {
-   "state": "running",
-   "at": "2026-12-18T16:32:35+00:00",
+   "state": "done",
+   "at": "2026-12-18T16:33:45+00:00",
    "title": "What If Every Bee Disappeared? 🐝",
    "detail": "Rendering and uploading"
   },
@@ -22,13 +22,10 @@
    "state": "waiting"
   }
  },
- "links": {},
+ "links": {
+  "youtube": "https://youtube.com/shorts/bx-okp4vXUE"
+ },
  "queue": [
-  {
-   "title": "What If Every Bee Disappeared? 🐝",
-   "queue": 7,
-   "badge": "WHAT IF? · ANIMALS #1"
-  },
   {
    "title": "What If Every Human Vanished Tomorrow? 🌆",
    "queue": 9,
@@ -40,7 +37,7 @@
    "badge": "WHAT IF? · YOU #3"
   }
  ],
- "updated": "2026-12-18T16:32:35+00:00",
+ "updated": "2026-12-18T16:33:45+00:00",
  "history": [
   {
    "day": "2026-12-17",
