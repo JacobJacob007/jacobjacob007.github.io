@@ -8,7 +8,9 @@
    "title": "What If The Oceans Disappeared?"
   },
   "video": {
-   "state": "waiting"
+   "state": "running",
+   "at": "2026-12-19T11:24:47+00:00",
+   "detail": "Voice + storyboard"
   },
   "youtube": {
    "state": "waiting"
@@ -30,7 +32,7 @@
    "badge": "WHAT IF? · YOU #3"
   }
  ],
- "updated": "2026-12-19T11:24:45+00:00",
+ "updated": "2026-12-19T11:24:47+00:00",
  "history": [
   {
    "day": "2026-12-18",
