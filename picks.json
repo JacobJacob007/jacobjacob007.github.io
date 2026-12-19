@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If The Oceans Disappeared?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Ocean floor map",
+     "query": "ocean floor map poster for kids",
+     "why": "See the 40,000-mile mountain range hiding under the waves, no draining required."
+    },
+    {
+     "name": "Salt crystal growing kit",
+     "query": "crystal growing kit for kids salt",
+     "why": "Grow your own salt crystals. A lot less than 500 feet of them."
+    },
+    {
+     "name": "Kids' globe",
+     "query": "world globe for kids",
+     "why": "Trace the walk from New York to London. Bring snacks."
+    }
+   ]
+  },
+  {
    "title": "What If You Jumped Into A Hole Through The Earth?",
    "youtube_id": "",
    "items": [
@@ -46,7 +67,7 @@
   },
   {
    "title": "What If Every Bee Disappeared?",
-   "youtube_id": "",
+   "youtube_id": "bx-okp4vXUE",
    "items": [
     {
      "name": "Bee hotel",
