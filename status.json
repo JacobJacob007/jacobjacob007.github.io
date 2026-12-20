@@ -13,8 +13,8 @@
    "detail": "Queued #12"
   },
   "youtube": {
-   "state": "running",
-   "at": "2026-12-20T16:49:46+00:00",
+   "state": "done",
+   "at": "2026-12-20T16:51:19+00:00",
    "title": "What If You Jumped Into A Hole Through The Earth? 🕳️",
    "detail": "Rendering and uploading"
   },
@@ -22,13 +22,10 @@
    "state": "waiting"
   }
  },
- "links": {},
+ "links": {
+  "youtube": "https://youtube.com/shorts/8HTbtvwHI4A"
+ },
  "queue": [
-  {
-   "title": "What If You Jumped Into A Hole Through The Earth? 🕳️",
-   "queue": 10,
-   "badge": "WHAT IF? · YOU #3"
-  },
   {
    "title": "What If The Oceans Disappeared? 🌊",
    "queue": 11,
@@ -40,7 +37,7 @@
    "badge": "WHAT IF? · SPACE #3"
   }
  ],
- "updated": "2026-12-20T16:49:46+00:00",
+ "updated": "2026-12-20T16:51:19+00:00",
  "history": [
   {
    "day": "2026-12-19",
