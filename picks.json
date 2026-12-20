@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If A Giant Asteroid Were Coming Tomorrow?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Kids' telescope",
+     "query": "beginner telescope for kids",
+     "why": "Join the asteroid watch. The dinosaurs never got one."
+    },
+    {
+     "name": "Meteorite specimen",
+     "query": "real meteorite specimen for kids",
+     "why": "Hold a real piece of space rock. Much smaller than six miles, luckily."
+    },
+    {
+     "name": "Dinosaur fossil dig kit",
+     "query": "dinosaur fossil dig kit for kids",
+     "why": "Dig up the dinos who didn't see it coming."
+    }
+   ]
+  },
+  {
    "title": "What If The Oceans Disappeared?",
    "youtube_id": "",
    "items": [
@@ -46,7 +67,7 @@
   },
   {
    "title": "What If Every Human Vanished Tomorrow?",
-   "youtube_id": "",
+   "youtube_id": "fun3Dx-1SwM",
    "items": [
     {
      "name": "Moon globe for kids",
