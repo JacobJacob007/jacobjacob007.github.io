@@ -8,9 +8,9 @@
    "title": "What If A Giant Asteroid Were Coming Tomorrow?"
   },
   "video": {
-   "state": "running",
-   "at": "2026-12-20T11:25:58+00:00",
-   "detail": "Storyboarding + rendering"
+   "state": "done",
+   "at": "2026-12-20T11:52:17+00:00",
+   "detail": "Queued #12"
   },
   "youtube": {
    "state": "waiting"
@@ -30,9 +30,14 @@
    "title": "What If The Oceans Disappeared? 🌊",
    "queue": 11,
    "badge": "WHAT IF? · EARTH #2"
+  },
+  {
+   "title": "What If A Giant Asteroid Were Coming Tomorrow? ☄️",
+   "queue": 12,
+   "badge": "WHAT IF? · SPACE #3"
   }
  ],
- "updated": "2026-12-20T11:25:58+00:00",
+ "updated": "2026-12-20T11:52:17+00:00",
  "history": [
   {
    "day": "2026-12-19",
