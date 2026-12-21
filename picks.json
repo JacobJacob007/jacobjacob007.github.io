@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If The Continents Never Split Apart?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "World map puzzle",
+     "query": "world map jigsaw puzzle for kids",
+     "why": "Put Pangaea back together yourself. No 250-million-year wait."
+    },
+    {
+     "name": "Plate tectonics science kit",
+     "query": "plate tectonics volcano earth science kit for kids",
+     "why": "See how continents drift, at slightly faster than fingernail speed."
+    },
+    {
+     "name": "Kangaroo plush",
+     "query": "kangaroo plush toy",
+     "why": "Thank Australia for drifting off alone."
+    }
+   ]
+  },
+  {
    "title": "What If A Giant Asteroid Were Coming Tomorrow?",
    "youtube_id": "",
    "items": [
@@ -46,7 +67,7 @@
   },
   {
    "title": "What If You Jumped Into A Hole Through The Earth?",
-   "youtube_id": "",
+   "youtube_id": "8HTbtvwHI4A",
    "items": [
     {
      "name": "Earth layers model",
