@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If Everyone On Earth Ran The Same Way?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Kids' stopwatch",
+     "query": "kids stopwatch for running",
+     "why": "Time your sprint. It won't catch the billionth of a second you added to the day."
+    },
+    {
+     "name": "Spinning globe",
+     "query": "spinning world globe for kids",
+     "why": "Slow down a planet with one finger. No eight billion friends needed."
+    },
+    {
+     "name": "Earth and Moon model kit",
+     "query": "earth moon sun orbit model kit for kids",
+     "why": "See how the Moon keeps tugging on our tides, and our days."
+    }
+   ]
+  },
+  {
    "title": "What If The Continents Never Split Apart?",
    "youtube_id": "",
    "items": [
@@ -46,7 +67,7 @@
   },
   {
    "title": "What If The Oceans Disappeared?",
-   "youtube_id": "",
+   "youtube_id": "oHDTEuM0yDs",
    "items": [
     {
      "name": "Ocean floor map",
