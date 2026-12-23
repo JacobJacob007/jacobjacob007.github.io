@@ -1,33 +1,22 @@
 {
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "steps": {
   "script": {
-   "state": "done",
-   "at": "2026-12-22T11:25:41+00:00",
-   "detail": "Picking today's idea",
-   "title": "What If Everyone On Earth Ran The Same Way?"
+   "state": "running",
+   "at": "2026-12-23T11:23:39+00:00",
+   "detail": "Picking today's idea"
   },
   "video": {
-   "state": "done",
-   "at": "2026-12-22T11:40:10+00:00",
-   "detail": "Queued #14"
+   "state": "waiting"
   },
   "youtube": {
-   "state": "done",
-   "at": "2026-12-22T16:45:32+00:00",
-   "title": "What If A Giant Asteroid Were Coming Tomorrow? ☄️",
-   "detail": "Rendering and uploading"
+   "state": "waiting"
   },
   "social": {
-   "state": "done",
-   "at": "2026-12-22T16:47:50+00:00",
-   "title": "What If A Giant Asteroid Were Coming Tomorrow? ☄️",
-   "detail": "Sending the 1-minute cut"
+   "state": "waiting"
   }
  },
- "links": {
-  "youtube": "https://youtube.com/shorts/jnORY17b0Do"
- },
+ "links": {},
  "queue": [
   {
    "title": "What If The Continents Never Split Apart? 🌍",
@@ -40,8 +29,32 @@
    "badge": "WHAT IF? · HUMANS #3"
   }
  ],
- "updated": "2026-12-22T16:47:50+00:00",
+ "updated": "2026-12-23T11:23:39+00:00",
  "history": [
+  {
+   "day": "2026-12-22",
+   "steps": {
+    "script": {
+     "state": "done",
+     "title": "What If Everyone On Earth Ran The Same Way?"
+    },
+    "video": {
+     "state": "done",
+     "title": ""
+    },
+    "youtube": {
+     "state": "done",
+     "title": "What If A Giant Asteroid Were Coming Tomorrow? ☄️"
+    },
+    "social": {
+     "state": "done",
+     "title": "What If A Giant Asteroid Were Coming Tomorrow? ☄️"
+    }
+   },
+   "links": {
+    "youtube": "https://youtube.com/shorts/jnORY17b0Do"
+   }
+  },
   {
    "day": "2026-12-21",
    "steps": {
