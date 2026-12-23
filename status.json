@@ -13,7 +13,10 @@
    "detail": "Queued #15"
   },
   "youtube": {
-   "state": "waiting"
+   "state": "running",
+   "at": "2026-12-23T16:42:57+00:00",
+   "title": "What If The Continents Never Split Apart? 🌍",
+   "detail": "Rendering and uploading"
   },
   "social": {
    "state": "waiting"
@@ -37,7 +40,7 @@
    "badge": "WHAT IF? · EARTH #4"
   }
  ],
- "updated": "2026-12-23T11:35:54+00:00",
+ "updated": "2026-12-23T16:42:57+00:00",
  "history": [
   {
    "day": "2026-12-22",
