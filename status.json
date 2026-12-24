@@ -2,9 +2,10 @@
  "day": "2026-12-24",
  "steps": {
   "script": {
-   "state": "running",
-   "at": "2026-12-24T11:23:37+00:00",
-   "detail": "Picking today's idea"
+   "state": "done",
+   "at": "2026-12-24T11:26:02+00:00",
+   "detail": "Picking today's idea",
+   "title": "What If Earth Spun Twice As Fast?"
   },
   "video": {
    "state": "waiting"
@@ -29,7 +30,7 @@
    "badge": "WHAT IF? · EARTH #4"
   }
  ],
- "updated": "2026-12-24T11:23:37+00:00",
+ "updated": "2026-12-24T11:26:02+00:00",
  "history": [
   {
    "day": "2026-12-23",
