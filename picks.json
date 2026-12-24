@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If Earth Spun Twice As Fast?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Light-up spinning globe",
+     "query": "light up spinning world globe for kids",
+     "why": "Spin it twice as fast yourself. Nobody's oceans get hurt."
+    },
+    {
+     "name": "Kids' alarm clock",
+     "query": "kids digital alarm clock",
+     "why": "Still shows all twenty-four hours. Enjoy them."
+    },
+    {
+     "name": "Tornado tube",
+     "query": "tornado tube bottle connector science toy",
+     "why": "Make a tiny spinning storm with two soda bottles."
+    }
+   ]
+  },
+  {
    "title": "What If Gravity Switched Off For 5 Seconds?",
    "youtube_id": "",
    "items": [
@@ -46,7 +67,7 @@
   },
   {
    "title": "What If The Continents Never Split Apart?",
-   "youtube_id": "",
+   "youtube_id": "q0Db06GjalM",
    "items": [
     {
      "name": "World map puzzle",
