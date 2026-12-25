@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If You Fell From Space?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Toy parachute men",
+     "query": "toy parachute men for kids",
+     "why": "All of the falling, none of the boiling spit."
+    },
+    {
+     "name": "Kids' astronaut costume",
+     "query": "kids astronaut costume with helmet",
+     "why": "Zip that suit. Living room missions only."
+    },
+    {
+     "name": "Pizza stone",
+     "query": "pizza stone for oven",
+     "why": "A hot pizza without reentering the atmosphere."
+    }
+   ]
+  },
+  {
    "title": "What If Earth Spun Twice As Fast?",
    "youtube_id": "",
    "items": [
@@ -46,7 +67,7 @@
   },
   {
    "title": "What If Everyone On Earth Ran The Same Way?",
-   "youtube_id": "",
+   "youtube_id": "b5y1rHyiXGE",
    "items": [
     {
      "name": "Kids' stopwatch",
