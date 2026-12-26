@@ -1,33 +1,22 @@
 {
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "steps": {
   "script": {
-   "state": "done",
-   "at": "2026-12-25T11:27:24+00:00",
-   "detail": "Picking today's idea",
-   "title": "What If You Fell From Space?"
+   "state": "running",
+   "at": "2026-12-26T11:23:31+00:00",
+   "detail": "Picking today's idea"
   },
   "video": {
-   "state": "done",
-   "at": "2026-12-25T11:35:12+00:00",
-   "detail": "Queued #17"
+   "state": "waiting"
   },
   "youtube": {
-   "state": "done",
-   "at": "2026-12-25T16:40:16+00:00",
-   "title": "What If Gravity Switched Off For 5 Seconds? 🪶",
-   "detail": "Rendering and uploading"
+   "state": "waiting"
   },
   "social": {
-   "state": "done",
-   "at": "2026-12-25T16:41:56+00:00",
-   "title": "What If Gravity Switched Off For 5 Seconds? 🪶",
-   "detail": "Sending the 1-minute cut"
+   "state": "waiting"
   }
  },
- "links": {
-  "youtube": "https://youtube.com/shorts/j4n4zD3D3HY"
- },
+ "links": {},
  "queue": [
   {
    "title": "What If Earth Spun Twice As Fast? 🌍💨",
@@ -40,8 +29,32 @@
    "badge": "WHAT IF? · YOU #4"
   }
  ],
- "updated": "2026-12-25T16:41:56+00:00",
+ "updated": "2026-12-26T11:23:31+00:00",
  "history": [
+  {
+   "day": "2026-12-25",
+   "steps": {
+    "script": {
+     "state": "done",
+     "title": "What If You Fell From Space?"
+    },
+    "video": {
+     "state": "done",
+     "title": ""
+    },
+    "youtube": {
+     "state": "done",
+     "title": "What If Gravity Switched Off For 5 Seconds? 🪶"
+    },
+    "social": {
+     "state": "done",
+     "title": "What If Gravity Switched Off For 5 Seconds? 🪶"
+    }
+   },
+   "links": {
+    "youtube": "https://youtube.com/shorts/j4n4zD3D3HY"
+   }
+  },
   {
    "day": "2026-12-24",
    "steps": {
