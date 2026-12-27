@@ -1,33 +1,22 @@
 {
- "day": "2026-12-26",
+ "day": "2026-12-27",
  "steps": {
   "script": {
-   "state": "done",
-   "at": "2026-12-26T11:27:39+00:00",
-   "detail": "Picking today's idea",
-   "title": "What If You Could Jump Like A Flea?"
+   "state": "running",
+   "at": "2026-12-27T11:23:32+00:00",
+   "detail": "Picking today's idea"
   },
   "video": {
-   "state": "done",
-   "at": "2026-12-26T11:36:49+00:00",
-   "detail": "Queued #18"
+   "state": "waiting"
   },
   "youtube": {
-   "state": "done",
-   "at": "2026-12-26T17:28:01+00:00",
-   "title": "What If Earth Spun Twice As Fast? 🌍💨",
-   "detail": "Rendering and uploading"
+   "state": "waiting"
   },
   "social": {
-   "state": "done",
-   "at": "2026-12-26T17:30:04+00:00",
-   "title": "What If Earth Spun Twice As Fast? 🌍💨",
-   "detail": "Sending the 1-minute cut"
+   "state": "waiting"
   }
  },
- "links": {
-  "youtube": "https://youtube.com/shorts/HfJr_0hkkac"
- },
+ "links": {},
  "queue": [
   {
    "title": "What If You Fell From Space? 🪂",
@@ -40,8 +29,32 @@
    "badge": "WHAT IF? · ANIMALS #2"
   }
  ],
- "updated": "2026-12-26T17:30:04+00:00",
+ "updated": "2026-12-27T11:23:32+00:00",
  "history": [
+  {
+   "day": "2026-12-26",
+   "steps": {
+    "script": {
+     "state": "done",
+     "title": "What If You Could Jump Like A Flea?"
+    },
+    "video": {
+     "state": "done",
+     "title": ""
+    },
+    "youtube": {
+     "state": "done",
+     "title": "What If Earth Spun Twice As Fast? 🌍💨"
+    },
+    "social": {
+     "state": "done",
+     "title": "What If Earth Spun Twice As Fast? 🌍💨"
+    }
+   },
+   "links": {
+    "youtube": "https://youtube.com/shorts/HfJr_0hkkac"
+   }
+  },
   {
    "day": "2026-12-25",
    "steps": {
