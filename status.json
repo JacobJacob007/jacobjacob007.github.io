@@ -2,9 +2,10 @@
  "day": "2026-12-27",
  "steps": {
   "script": {
-   "state": "running",
-   "at": "2026-12-27T11:23:32+00:00",
-   "detail": "Picking today's idea"
+   "state": "done",
+   "at": "2026-12-27T11:26:53+00:00",
+   "detail": "Picking today's idea",
+   "title": "What If You Fell Into A Black Hole?"
   },
   "video": {
    "state": "waiting"
@@ -29,7 +30,7 @@
    "badge": "WHAT IF? · ANIMALS #2"
   }
  ],
- "updated": "2026-12-27T11:23:32+00:00",
+ "updated": "2026-12-27T11:26:53+00:00",
  "history": [
   {
    "day": "2026-12-26",
