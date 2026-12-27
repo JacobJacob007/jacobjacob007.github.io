@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If You Fell Into A Black Hole?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Stretchy string toys",
+     "query": "stretchy string fidget toys for kids",
+     "why": "Spaghettification you can do at your desk. Nobody gets hurt."
+    },
+    {
+     "name": "Kids' space book",
+     "query": "kids book about black holes and space",
+     "why": "All the black holes, from a very safe distance."
+    },
+    {
+     "name": "Spaghetti bowls",
+     "query": "large pasta bowls set",
+     "why": "For the only spaghetti you should ever become friends with."
+    }
+   ]
+  },
+  {
    "title": "What If You Could Jump Like A Flea?",
    "youtube_id": "",
    "items": [
@@ -46,7 +67,7 @@
   },
   {
    "title": "What If Earth Spun Twice As Fast?",
-   "youtube_id": "",
+   "youtube_id": "HfJr_0hkkac",
    "items": [
     {
      "name": "Light-up spinning globe",
