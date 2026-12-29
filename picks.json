@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If Gravity Doubled For One Day?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Kids' recliner",
+     "query": "kids recliner chair",
+     "why": "The official seat of double gravity. Do not get up."
+    },
+    {
+     "name": "Gravity science kit",
+     "query": "kids gravity physics science kit",
+     "why": "Mess with gravity without dropping the Moon."
+    },
+    {
+     "name": "Moon night light",
+     "query": "kids moon night light",
+     "why": "A Moon that stays exactly where you put it."
+    }
+   ]
+  },
+  {
    "title": "What If Everyone On Earth Shouted At Once?",
    "youtube_id": "",
    "items": [
@@ -46,7 +67,7 @@
   },
   {
    "title": "What If You Could Jump Like A Flea?",
-   "youtube_id": "",
+   "youtube_id": "MB-y9w2ACYs",
    "items": [
     {
      "name": "Foam pogo jumper",
