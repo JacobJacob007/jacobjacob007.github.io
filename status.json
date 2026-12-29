@@ -1,33 +1,22 @@
 {
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "steps": {
   "script": {
-   "state": "done",
-   "at": "2026-12-28T11:26:24+00:00",
-   "detail": "Picking today's idea",
-   "title": "What If Everyone On Earth Shouted At Once?"
+   "state": "running",
+   "at": "2026-12-29T11:23:38+00:00",
+   "detail": "Picking today's idea"
   },
   "video": {
-   "state": "done",
-   "at": "2026-12-28T11:40:44+00:00",
-   "detail": "Queued #20"
+   "state": "waiting"
   },
   "youtube": {
-   "state": "done",
-   "at": "2026-12-28T16:47:00+00:00",
-   "title": "What If You Could Jump Like A Flea? 🦗",
-   "detail": "Rendering and uploading"
+   "state": "waiting"
   },
   "social": {
-   "state": "done",
-   "at": "2026-12-28T16:48:43+00:00",
-   "title": "What If You Could Jump Like A Flea? 🦗",
-   "detail": "Sending the 1-minute cut"
+   "state": "waiting"
   }
  },
- "links": {
-  "youtube": "https://youtube.com/shorts/MB-y9w2ACYs"
- },
+ "links": {},
  "queue": [
   {
    "title": "What If You Fell Into A Black Hole? 🕳️",
@@ -40,8 +29,32 @@
    "badge": "WHAT IF? · HUMANS #4"
   }
  ],
- "updated": "2026-12-28T16:48:43+00:00",
+ "updated": "2026-12-29T11:23:38+00:00",
  "history": [
+  {
+   "day": "2026-12-28",
+   "steps": {
+    "script": {
+     "state": "done",
+     "title": "What If Everyone On Earth Shouted At Once?"
+    },
+    "video": {
+     "state": "done",
+     "title": ""
+    },
+    "youtube": {
+     "state": "done",
+     "title": "What If You Could Jump Like A Flea? 🦗"
+    },
+    "social": {
+     "state": "done",
+     "title": "What If You Could Jump Like A Flea? 🦗"
+    }
+   },
+   "links": {
+    "youtube": "https://youtube.com/shorts/MB-y9w2ACYs"
+   }
+  },
   {
    "day": "2026-12-27",
    "steps": {
@@ -352,30 +365,6 @@
    },
    "links": {
     "youtube": "https://youtube.com/shorts/I1rG1v_5uoc"
-   }
-  },
-  {
-   "day": "2026-12-14",
-   "steps": {
-    "script": {
-     "state": "done",
-     "title": "What If The Moon Disappeared?"
-    },
-    "video": {
-     "state": "done",
-     "title": ""
-    },
-    "youtube": {
-     "state": "done",
-     "title": "What If The Sun Disappeared? ☀️"
-    },
-    "social": {
-     "state": "done",
-     "title": "What If The Sun Disappeared? ☀️"
-    }
-   },
-   "links": {
-    "youtube": "https://youtube.com/shorts/igfgSW0ByXA"
    }
   }
  ]
