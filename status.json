@@ -8,8 +8,9 @@
    "title": "What If Gravity Doubled For One Day?"
   },
   "video": {
-   "state": "running",
-   "at": "2026-12-29T11:27:11+00:00"
+   "state": "done",
+   "at": "2026-12-29T11:37:09+00:00",
+   "detail": "Queued #21"
   },
   "youtube": {
    "state": "waiting"
@@ -29,9 +30,14 @@
    "title": "What If Everyone On Earth Shouted At Once? 📢",
    "queue": 20,
    "badge": "WHAT IF? · HUMANS #4"
+  },
+  {
+   "title": "What If Gravity Doubled For One Day? 🪨",
+   "queue": 21,
+   "badge": "WHAT IF? · EARTH #6"
   }
  ],
- "updated": "2026-12-29T11:27:11+00:00",
+ "updated": "2026-12-29T11:37:09+00:00",
  "history": [
   {
    "day": "2026-12-28",
