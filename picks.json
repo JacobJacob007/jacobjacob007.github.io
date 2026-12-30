@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If Everyone On Earth Jumped In The Ocean At Once?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Swim ring",
+     "query": "kids inflatable swim ring",
+     "why": "As worn by our hero for the whole video. Cannonball approved."
+    },
+    {
+     "name": "Kids' microscope",
+     "query": "kids beginner microscope kit",
+     "why": "For checking how far you just raised the ocean."
+    },
+    {
+     "name": "Ocean book for kids",
+     "query": "kids book about the ocean",
+     "why": "Two miles deep on average. No towel needed."
+    }
+   ]
+  },
+  {
    "title": "What If Gravity Doubled For One Day?",
    "youtube_id": "",
    "items": [
@@ -46,7 +67,7 @@
   },
   {
    "title": "What If You Fell Into A Black Hole?",
-   "youtube_id": "",
+   "youtube_id": "cVtU3T15t3E",
    "items": [
     {
      "name": "Stretchy string toys",
