@@ -8,7 +8,8 @@
    "title": "What If Everyone On Earth Jumped In The Ocean At Once?"
   },
   "video": {
-   "state": "waiting"
+   "state": "running",
+   "at": "2026-12-30T11:25:46+00:00"
   },
   "youtube": {
    "state": "waiting"
@@ -30,7 +31,7 @@
    "badge": "WHAT IF? · EARTH #6"
   }
  ],
- "updated": "2026-12-30T11:25:44+00:00",
+ "updated": "2026-12-30T11:25:46+00:00",
  "history": [
   {
    "day": "2026-12-29",
