@@ -13,8 +13,8 @@
    "detail": "Queued #23"
   },
   "youtube": {
-   "state": "running",
-   "at": "2026-12-31T16:43:04+00:00",
+   "state": "done",
+   "at": "2026-12-31T16:44:45+00:00",
    "title": "What If Gravity Doubled For One Day? 🪨",
    "detail": "Rendering and uploading"
   },
@@ -22,13 +22,10 @@
    "state": "waiting"
   }
  },
- "links": {},
+ "links": {
+  "youtube": "https://youtube.com/shorts/oNHm3RxD1v0"
+ },
  "queue": [
-  {
-   "title": "What If Gravity Doubled For One Day? 🪨",
-   "queue": 21,
-   "badge": "WHAT IF? · EARTH #6"
-  },
   {
    "title": "What If Everyone On Earth Jumped In The Ocean At Once? 🌊",
    "queue": 22,
@@ -40,7 +37,7 @@
    "badge": "WHAT IF? · YOU #5"
   }
  ],
- "updated": "2026-12-31T16:43:04+00:00",
+ "updated": "2026-12-31T16:44:45+00:00",
  "history": [
   {
    "day": "2026-12-30",
