@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If You Could Run As Fast As A Cheetah?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Kids' stopwatch",
+     "query": "kids sports stopwatch",
+     "why": "You have nine seconds of top speed. Time them wisely."
+    },
+    {
+     "name": "Cheetah plush",
+     "query": "cheetah stuffed animal plush",
+     "why": "The only cheetah you should race at home. You'll win."
+    },
+    {
+     "name": "Fun crew socks",
+     "query": "kids fun striped crew socks",
+     "why": "For when your shoes are on fire at the starting line."
+    }
+   ]
+  },
+  {
    "title": "What If Everyone On Earth Jumped In The Ocean At Once?",
    "youtube_id": "",
    "items": [
@@ -46,7 +67,7 @@
   },
   {
    "title": "What If Everyone On Earth Shouted At Once?",
-   "youtube_id": "",
+   "youtube_id": "pbbr2Nortfc",
    "items": [
     {
      "name": "Kids' megaphone",
