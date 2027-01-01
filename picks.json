@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If The Moon Were As Close As The Space Station?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Kids' telescope",
+     "query": "kids beginner telescope moon",
+     "why": "The real Moon is a quarter million miles away. This helps."
+    },
+    {
+     "name": "Space station model kit",
+     "query": "space station model building kit kids",
+     "why": "Build your own. Please keep the Moon out of its lane."
+    },
+    {
+     "name": "Solar system book for kids",
+     "query": "kids book about the solar system planets moons",
+     "why": "Meet Io, the moon with hundreds of volcanoes."
+    }
+   ]
+  },
+  {
    "title": "What If You Could Run As Fast As A Cheetah?",
    "youtube_id": "",
    "items": [
@@ -46,7 +67,7 @@
   },
   {
    "title": "What If Gravity Doubled For One Day?",
-   "youtube_id": "",
+   "youtube_id": "oNHm3RxD1v0",
    "items": [
     {
      "name": "Kids' recliner",
