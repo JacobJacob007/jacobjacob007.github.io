@@ -8,7 +8,8 @@
    "title": "What If You Shrank To The Size Of An Ant?"
   },
   "video": {
-   "state": "waiting"
+   "state": "running",
+   "at": "2027-01-02T11:25:49+00:00"
   },
   "youtube": {
    "state": "waiting"
@@ -30,7 +31,7 @@
    "badge": "WHAT IF? · SPACE #5"
   }
  ],
- "updated": "2027-01-02T11:25:47+00:00",
+ "updated": "2027-01-02T11:25:49+00:00",
  "history": [
   {
    "day": "2027-01-01",
