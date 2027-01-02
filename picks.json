@@ -3,6 +3,27 @@
  "note": "Set amazon_tag to the Amazon Associates tracking ID (e.g. drawingwhatif-20) once approved; every link picks it up. Newest episode first.",
  "episodes": [
   {
+   "title": "What If You Shrank To The Size Of An Ant?",
+   "youtube_id": "",
+   "items": [
+    {
+     "name": "Ant farm",
+     "query": "kids ant farm habitat kit",
+     "why": "Meet the neighbors. Wave first. It's only polite."
+    },
+    {
+     "name": "Kids' magnifying glass",
+     "query": "kids magnifying glass",
+     "why": "For spotting tiny people stuck in raindrops."
+    },
+    {
+     "name": "Bug book for kids",
+     "query": "kids book about ants and insects",
+     "why": "Find out who else can lift fifty times their weight."
+    }
+   ]
+  },
+  {
    "title": "What If The Moon Were As Close As The Space Station?",
    "youtube_id": "",
    "items": [
@@ -46,7 +67,7 @@
   },
   {
    "title": "What If Everyone On Earth Jumped In The Ocean At Once?",
-   "youtube_id": "",
+   "youtube_id": "elDfLaWkpp8",
    "items": [
     {
      "name": "Swim ring",
