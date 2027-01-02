@@ -1,33 +1,22 @@
 {
- "day": "2027-01-01",
+ "day": "2027-01-02",
  "steps": {
   "script": {
-   "state": "done",
-   "at": "2027-01-01T11:25:46+00:00",
-   "detail": "Picking today's idea",
-   "title": "What if the Moon were as close as the Space Station?"
+   "state": "running",
+   "at": "2027-01-02T11:23:42+00:00",
+   "detail": "Picking today's idea"
   },
   "video": {
-   "state": "done",
-   "at": "2027-01-01T11:34:56+00:00",
-   "detail": "Queued #24"
+   "state": "waiting"
   },
   "youtube": {
-   "state": "done",
-   "at": "2027-01-01T16:41:53+00:00",
-   "title": "What If Everyone On Earth Jumped In The Ocean At Once? 🌊",
-   "detail": "Rendering and uploading"
+   "state": "waiting"
   },
   "social": {
-   "state": "done",
-   "at": "2027-01-01T16:43:38+00:00",
-   "title": "What If Everyone On Earth Jumped In The Ocean At Once? 🌊",
-   "detail": "Sending the 1-minute cut"
+   "state": "waiting"
   }
  },
- "links": {
-  "youtube": "https://youtube.com/shorts/elDfLaWkpp8"
- },
+ "links": {},
  "queue": [
   {
    "title": "What If You Could Run As Fast As A Cheetah? 🐆",
@@ -40,8 +29,32 @@
    "badge": "WHAT IF? · SPACE #5"
   }
  ],
- "updated": "2027-01-01T16:43:38+00:00",
+ "updated": "2027-01-02T11:23:42+00:00",
  "history": [
+  {
+   "day": "2027-01-01",
+   "steps": {
+    "script": {
+     "state": "done",
+     "title": "What if the Moon were as close as the Space Station?"
+    },
+    "video": {
+     "state": "done",
+     "title": ""
+    },
+    "youtube": {
+     "state": "done",
+     "title": "What If Everyone On Earth Jumped In The Ocean At Once? 🌊"
+    },
+    "social": {
+     "state": "done",
+     "title": "What If Everyone On Earth Jumped In The Ocean At Once? 🌊"
+    }
+   },
+   "links": {
+    "youtube": "https://youtube.com/shorts/elDfLaWkpp8"
+   }
+  },
   {
    "day": "2026-12-31",
    "steps": {
@@ -352,30 +365,6 @@
    },
    "links": {
     "youtube": "https://youtube.com/shorts/fun3Dx-1SwM"
-   }
-  },
-  {
-   "day": "2026-12-18",
-   "steps": {
-    "script": {
-     "state": "done",
-     "title": "What If You Jumped Into A Hole Through The Earth?"
-    },
-    "video": {
-     "state": "done",
-     "title": ""
-    },
-    "youtube": {
-     "state": "done",
-     "title": "What If Every Bee Disappeared? 🐝"
-    },
-    "social": {
-     "state": "done",
-     "title": "What If Every Bee Disappeared? 🐝"
-    }
-   },
-   "links": {
-    "youtube": "https://youtube.com/shorts/bx-okp4vXUE"
    }
   }
  ]
